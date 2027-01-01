@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d19">
+  <title>VELORA — Creative Studio</title>
+  <style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;line-height:1.5}h1,h2,h5,h6,p,ul{margin-top:0}h1,h2,h5,h6{line-height:1.2;margin-bottom:.5rem}p,ul{margin-bottom:1rem}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.tool-card{color:inherit}
+.btn{display:inline-block;text-align:center;border:0;border-radius:10px;padding:8px 13px;text-decoration:none}.btn-sm{font-size:14px;padding:6px 10px}.disabled,button:disabled{opacity:.5}a.disabled{pointer-events:none}
+.form-control,.form-select{display:block;width:100%}.form-label{display:inline-block;margin-bottom:.4rem}.input-group{display:flex;gap:6px}.input-group .form-control{flex:1;min-width:0}
+.nav{display:flex}.nav-link{display:block}.badge{display:inline-block;padding:4px 8px;border-radius:6px;font-size:12px}
+.row{--bs-gutter-x:1.5rem;--bs-gutter-y:0;display:flex;flex-wrap:wrap;margin:calc(var(--bs-gutter-y)*-1) calc(var(--bs-gutter-x)*-.5) 0}
+.row>*{width:100%;max-width:100%;padding:0 calc(var(--bs-gutter-x)*.5);margin-top:var(--bs-gutter-y)}.g-3{--bs-gutter-x:1rem;--bs-gutter-y:1rem}.g-4{--bs-gutter-x:1.5rem;--bs-gutter-y:1.5rem}
+.col-6{width:50%}.col-12{width:100%}@media(min-width:576px){.col-sm-6{width:50%}}
+@media(min-width:768px){.col-md-4{width:33.333%}.col-md-5{width:41.666%}.col-md-6{width:50%}.col-md-7{width:58.333%}}
+@media(min-width:992px){.col-lg-3{width:25%}.col-lg-5{width:41.666%}.col-lg-7{width:58.333%}}
+.d-none{display:none!important}.d-flex{display:flex!important}.d-grid{display:grid!important}.place-items-center{place-items:center}
+.flex-column{flex-direction:column!important}.flex-wrap{flex-wrap:wrap!important}.align-items-center{align-items:center!important}.justify-content-between{justify-content:space-between!important}
+.gap-2{gap:.5rem!important}.gap-3{gap:1rem!important}.w-100{width:100%!important}.h-100{height:100%!important}.mx-auto{margin-left:auto!important;margin-right:auto!important}
+.text-center{text-align:center!important}.text-start{text-align:left!important}.text-truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fw-semibold{font-weight:600!important}.fw-bold{font-weight:700!important}.small{font-size:.875em}
+.h3{font-size:1.6rem}.h4{font-size:1.4rem}.h5{font-size:1.2rem}.h6,.fs-6{font-size:1rem!important}.fs-1{font-size:2.4rem}.display-6{font-size:2.3rem}
+.rounded{border-radius:8px}.rounded-circle{border-radius:50%}.border-top{border-top:1px solid}.border-bottom{border-bottom:1px solid}.border-0{border:0}
+.m-0{margin:0!important}.mt-0{margin-top:0!important}.mb-0{margin-bottom:0!important}.me-0{margin-right:0!important}.ms-0{margin-left:0!important}.my-0{margin-top:0!important;margin-bottom:0!important}
+.m-1{margin:.25rem!important}.mt-1{margin-top:.25rem!important}.mb-1{margin-bottom:.25rem!important}.me-1{margin-right:.25rem!important}.ms-1{margin-left:.25rem!important}.my-1{margin-top:.25rem!important;margin-bottom:.25rem!important}
+.m-2{margin:.5rem!important}.mt-2{margin-top:.5rem!important}.mb-2{margin-bottom:.5rem!important}.me-2{margin-right:.5rem!important}.ms-2{margin-left:.5rem!important}.my-2{margin-top:.5rem!important;margin-bottom:.5rem!important}
+.m-3{margin:1rem!important}.mt-3{margin-top:1rem!important}.mb-3{margin-bottom:1rem!important}.me-3{margin-right:1rem!important}.ms-3{margin-left:1rem!important}.my-3{margin-top:1rem!important;margin-bottom:1rem!important}
+.m-4{margin:1.5rem!important}.mt-4{margin-top:1.5rem!important}.mb-4{margin-bottom:1.5rem!important}.me-4{margin-right:1.5rem!important}.ms-4{margin-left:1.5rem!important}.my-4{margin-top:1.5rem!important;margin-bottom:1.5rem!important}
+.m-5{margin:3rem!important}.mt-5{margin-top:3rem!important}.mb-5{margin-bottom:3rem!important}.me-5{margin-right:3rem!important}.ms-5{margin-left:3rem!important}.my-5{margin-top:3rem!important;margin-bottom:3rem!important}
+.p-0{padding:0!important}.pt-0{padding-top:0!important}.pb-0{padding-bottom:0!important}.pe-0{padding-right:0!important}.ps-0{padding-left:0!important}.py-0{padding-top:0!important;padding-bottom:0!important}
+.p-1{padding:.25rem!important}.pt-1{padding-top:.25rem!important}.pb-1{padding-bottom:.25rem!important}.pe-1{padding-right:.25rem!important}.ps-1{padding-left:.25rem!important}.py-1{padding-top:.25rem!important;padding-bottom:.25rem!important}
+.p-2{padding:.5rem!important}.pt-2{padding-top:.5rem!important}.pb-2{padding-bottom:.5rem!important}.pe-2{padding-right:.5rem!important}.ps-2{padding-left:.5rem!important}.py-2{padding-top:.5rem!important;padding-bottom:.5rem!important}
+.p-3{padding:1rem!important}.pt-3{padding-top:1rem!important}.pb-3{padding-bottom:1rem!important}.pe-3{padding-right:1rem!important}.ps-3{padding-left:1rem!important}.py-3{padding-top:1rem!important;padding-bottom:1rem!important}
+.p-4{padding:1.5rem!important}.pt-4{padding-top:1.5rem!important}.pb-4{padding-bottom:1.5rem!important}.pe-4{padding-right:1.5rem!important}.ps-4{padding-left:1.5rem!important}.py-4{padding-top:1.5rem!important;padding-bottom:1.5rem!important}
+.p-5{padding:3rem!important}.pt-5{padding-top:3rem!important}.pb-5{padding-bottom:3rem!important}.pe-5{padding-right:3rem!important}.ps-5{padding-left:3rem!important}.py-5{padding-top:3rem!important;padding-bottom:3rem!important}
+.mt-auto{margin-top:auto!important}
+.modal{display:none;position:fixed;inset:0;z-index:100;background:#000a;padding:20px;place-items:center}.modal.open{display:grid}.modal-dialog{width:100%;max-width:440px}.modal-footer{padding:0 24px 20px;text-align:right}
+.bi{font-style:normal}.bi-arrow-right::before{content:"→"}.bi-arrow-up-right::before{content:"↗"}.bi-bookmark::before{content:"🔖"}.bi-box-arrow-left::before{content:"↩"}.bi-box-arrow-right::before{content:"↪"}.bi-camera-reels::before{content:"🎥"}.bi-collection::before{content:"🗂"}.bi-download::before{content:"⬇"}.bi-eye::before{content:"👁"}.bi-eye-slash::before{content:"🙈"}.bi-film::before{content:"🎞"}.bi-folder2-open::before{content:"📂"}.bi-gear::before{content:"⚙"}.bi-gem::before{content:"💎"}.bi-grid-1x2::before{content:"▦"}.bi-image::before{content:"🖼"}.bi-images::before{content:"🖼"}.bi-inbox::before{content:"📥"}.bi-moon-stars::before{content:"🌙"}.bi-people::before{content:"👥"}.bi-person::before{content:"👤"}.bi-person-bounding-box::before{content:"🧑"}.bi-person-circle::before{content:"👤"}.bi-person-plus::before{content:"➕"}.bi-shield-check::before{content:"🛡"}.bi-shield-lock::before{content:"🔒"}.bi-stars::before{content:"✨"}.bi-wrench-adjustable::before{content:"🔧"}
+  </style>
+  <style>
+    :root{--bg:#100d19;--panel:#191525;--panel2:#211b31;--line:#30283f;--muted:#aaa2b8;--purple:#a879ff;--pink:#e58bc5}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:#f8f5ff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+    .app-shell{min-height:100vh}.sidebar{width:250px;background:#15111f;border-right:1px solid var(--line);min-height:100vh;position:fixed;inset:0 auto 0 0;padding:25px 17px;z-index:10}
+    .brand{font-weight:800;letter-spacing:3px;font-size:25px}.brand span{color:var(--purple)}.tagline{color:var(--muted);font-size:11px;letter-spacing:1.6px}
+    .nav-link{color:#bcb4ca;border-radius:12px;padding:11px 13px;margin:4px 0;font-size:14px}.nav-link:hover,.nav-link.active{color:white;background:#302442}.nav-link.active i{color:var(--purple)}
+    .main{margin-left:250px;padding:28px 34px 50px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+    .eyebrow{color:var(--purple);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(26px,3vw,38px);font-weight:750;letter-spacing:-1px}.muted{color:var(--muted)}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px}.hero{background:radial-gradient(circle at 85% 15%,#5a337b 0,transparent 34%),linear-gradient(120deg,#21182f,#171321 70%);border:1px solid #443052;border-radius:22px;padding:32px;overflow:hidden}
+    .hero h2{font-size:clamp(25px,3vw,38px);font-weight:750;max-width:600px}.hero p{color:#c8bfd4;max-width:560px}
+    .btn-velora{background:linear-gradient(100deg,#9c6bf0,#d17ac4);color:white;border:0;border-radius:11px;font-weight:650;padding:11px 17px}.btn-velora:hover{color:white;filter:brightness(1.08)}
+    .btn-soft{background:#2b2339;border:1px solid #443653;color:#eee7f8;border-radius:10px;padding:10px 14px}
+    .tool-card{height:100%;padding:19px;transition:.2s}.tool-card:hover{transform:translateY(-3px);border-color:#75549b}.tool-icon{height:42px;width:42px;display:grid;place-items:center;border-radius:13px;background:#302442;color:#c8a5ff;font-size:20px}
+    .section-title{font-size:18px;font-weight:700}.stat{font-size:25px;font-weight:750}.form-control,.form-select{background:#100d19;border:1px solid #40364e;color:white;border-radius:10px;padding:11px}.form-control:focus,.form-select:focus{background:#100d19;color:white;border-color:var(--purple);box-shadow:0 0 0 .2rem #a879ff22}.form-control::placeholder{color:#7f778b}
+    .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 0,#342047 0,transparent 40%),var(--bg)}.auth-card{width:min(100%,460px);padding:32px}.auth-card .brand{font-size:29px}.small-note{font-size:12px;color:var(--muted)}
+    .content-page{display:none}.content-page.show{display:block}.preview{height:170px;border-radius:13px;background:linear-gradient(135deg,#342440,#171321);display:grid;place-items:center;color:#d4b5ff;font-size:42px}
+    .badge-soft{background:#302442;color:#d7b9ff;border:1px solid #4b3860}.mobile-head{display:none}
+
+    .studio-choice{position:relative;overflow:hidden;min-height:230px;padding:24px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(135deg,#251b36,#171321)}
+    .studio-choice.after-dark{background:radial-gradient(circle at 90% 10%,#63314f 0,transparent 38%),linear-gradient(135deg,#281522,#17111b);border-color:#59344d}
+    .studio-choice .choice-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#39294b;color:#d8bcff;font-size:22px}
+    .studio-choice.after-dark .choice-icon{background:#4a263c;color:#f1b7d7}
+    .studio-choice p{color:#c5bbce;max-width:520px;font-size:14px}
+    .studio-choice .choice-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#d4b4ff;font-weight:750}
+    .studio-choice.after-dark .choice-tag{color:#f0a9cf}
+    .feature-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:#302442;color:#ded0f2;font-size:11px;margin:3px 4px 3px 0}
+    .after-dark .feature-chip{background:#43263a;color:#f2c6dc}
+    .notice-inline{border:1px solid #55415f;background:#211a2b;border-radius:12px;padding:13px;color:#c9bfd4;font-size:12px}
+
+    /* Responsive V2 : priorité aux petits écrans Android */
+    .mobile-nav{display:none}
+    @media(max-width:560px){
+      body{font-size:14px}
+      .main{padding:16px 13px 100px}
+      .mobile-head{margin-bottom:19px}
+      .mobile-head .brand{font-size:22px;letter-spacing:2px}
+      .hero{border-radius:18px;padding:22px 18px;min-height:250px}
+      .hero h2{font-size:27px;line-height:1.15;letter-spacing:-.7px}
+      .hero p{font-size:13px;line-height:1.55}
+      .hero .btn{width:100%}
+      .panel{border-radius:15px}
+      .section-title{font-size:16px}
+      .stat{font-size:22px}
+      .main .row{--bs-gutter-x:10px;--bs-gutter-y:10px}
+      .main .panel.p-3{padding:12px!important}
+      .tool-card{min-height:138px;padding:14px}
+      .tool-card .fw-semibold{font-size:13px}
+      .tool-card .small-note{font-size:11px;line-height:1.35}
+      .tool-icon{height:38px;width:38px;font-size:18px}
+      .content-page h1{font-size:29px;margin-bottom:8px}
+      .content-page>p{font-size:13px;line-height:1.5}
+      .content-page .panel.p-4{padding:17px!important}
+      .form-control,.form-select{font-size:14px}
+      .mobile-nav{
+        display:flex;position:fixed;z-index:30;left:10px;right:10px;bottom:10px;
+        padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+        background:rgba(25,21,37,.96);backdrop-filter:blur(16px);
+        border:1px solid #40344f;border-radius:18px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;
+        box-shadow:0 8px 30px #0008
+      }
+      .mobile-nav-item{border:0;background:transparent;color:#aaa2b8;display:flex;
+        flex:0 0 58px;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:5px 1px}
+      .mobile-nav-item i{font-size:18px;line-height:1}
+      .mobile-nav-item.active{color:#d4b4ff}
+      .mobile-nav-item.active i{filter:drop-shadow(0 0 5px #a879ff)}
+      .sidebar{display:none}
+      .main{margin-left:0}
+      footer{font-size:10px;line-height:1.5}
+    }
+    @media(min-width:561px) and (max-width:850px){
+      .main{padding:24px 22px}
+      .hero{padding:26px}
+    }
+    @media(max-width:360px){
+      .hero h2{font-size:24px}
+      .tool-card{min-height:132px;padding:11px}
+      .mobile-nav-item span{font-size:9px}
+    }
+
+    @media(max-width:850px){.sidebar{width:74px;padding:22px 10px}.sidebar .brand-text,.sidebar .nav-label,.sidebar .tagline,.sidebar .side-bottom{display:none}.sidebar .brand{font-size:20px;text-align:center}.nav-link{text-align:center;padding:12px 4px}.nav-link i{font-size:19px}.main{margin-left:74px;padding:22px 18px}.hero{padding:25px}}
+    @media(max-width:560px){.sidebar{display:none!important}.main{margin:0;padding:18px 14px 85px}.mobile-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.topbar{display:none}.hero{padding:23px 19px}.tool-card{padding:15px}.auth-card{padding:25px 20px}}
+  
+    /* Ordinateur et tablette */
+    @media(min-width:561px){
+      .sidebar{height:100vh;height:100dvh;min-height:0;overflow-y:auto}
+      .sidebar>*{flex-shrink:0}
+      .sidebar .nav{flex-wrap:nowrap}
+      .sidebar .mb-5{margin-bottom:1.25rem!important}
+      .sidebar .nav-link{padding-top:8px;padding-bottom:8px;margin:2px 0}
+    }
+    @media(min-width:851px){
+      .main{max-width:none}
+      .main>.topbar,.main>.content-page,.main>footer{max-width:1140px;margin-left:auto;margin-right:auto}
+    }
+  </style>
+</head>
+<body>
+<div id="authScreen" class="auth-wrap">
+  <div class="panel auth-card">
+    <div class="text-center mb-4"><div class="brand">VE<span>L</span>ORA</div><div class="tagline mt-1">CREATIVE BEYOND IMAGINATION</div></div>
+    <div class="text-center mb-4"><h1 class="h3 mb-2" id="authTitle">Bienvenue dans VELORA</h1><p class="muted small mb-0" id="authSubtitle">Connectez-vous pour retrouver votre studio créatif.</p></div>
+    <form id="authForm">
+      <div id="nameField" class="mb-3 d-none"><label class="form-label small">Nom d'affichage</label><input class="form-control" id="displayName" placeholder="Votre nom"></div>
+      <div class="mb-3"><label class="form-label small">Adresse e-mail</label><input type="email" class="form-control" id="email" placeholder="nom@exemple.com" required></div>
+      <div class="mb-3"><label class="form-label small">Mot de passe</label><div class="input-group"><input type="password" class="form-control" id="password" placeholder="Au moins 8 caractères" minlength="8" required><button type="button" class="btn btn-soft toggle-pw" data-target="password" aria-label="Afficher le mot de passe"><i class="bi bi-eye"></i></button></div></div>
+      <div id="confirmField" class="mb-3 d-none"><label class="form-label small">Confirmer le mot de passe</label><div class="input-group"><input type="password" class="form-control" id="confirmPassword" placeholder="Répétez le mot de passe"><button type="button" class="btn btn-soft toggle-pw" data-target="confirmPassword" aria-label="Afficher le mot de passe"><i class="bi bi-eye"></i></button></div></div>
+      <button class="btn btn-velora w-100 mt-2" id="authSubmit">Se connecter <i class="bi bi-arrow-right ms-1"></i></button>
+    </form>
+    <p class="text-center small mt-4 mb-0 muted"><span id="switchText">Nouveau sur VELORA ?</span> <a href="#" id="switchAuth" class="text-decoration-none" style="color:#c8a5ff">Créer un compte</a></p>
+    <p class="small-note text-center mt-4 mb-0">Mode local : testez les écrans d'inscription et de connexion sur votre ordinateur.</p>
+  </div>
+</div>
+
+<div id="appScreen" class="app-shell d-none">
+  <aside class="sidebar d-flex flex-column">
+    <div class="mb-5"><div class="brand">VE<span>L</span>ORA</div><div class="tagline brand-text mt-1">CREATIVE STUDIO</div></div>
+    <div class="eyebrow mb-2 nav-label">Espace de création</div>
+    <nav class="nav flex-column">
+      <a href="#" class="nav-link active" data-page="dashboard"><i class="bi bi-grid-1x2 me-2"></i><span class="nav-label">Tableau de bord</span></a>
+      <a href="#" class="nav-link" data-page="characters"><i class="bi bi-person-bounding-box me-2"></i><span class="nav-label">Personnages</span></a>
+      <a href="#" class="nav-link" data-page="images"><i class="bi bi-image me-2"></i><span class="nav-label">Studio d'images</span></a>
+      <a href="#" class="nav-link" data-page="afterdark"><i class="bi bi-moon-stars me-2"></i><span class="nav-label">After Dark · 18+</span></a>
+      <a href="#" class="nav-link" data-page="videos"><i class="bi bi-camera-reels me-2"></i><span class="nav-label">Studio vidéo</span></a>
+      <a href="#" class="nav-link" data-page="projects"><i class="bi bi-folder2-open me-2"></i><span class="nav-label">Mes projets</span></a>
+      <a href="#" class="nav-link" data-page="library"><i class="bi bi-collection me-2"></i><span class="nav-label">Bibliothèque</span></a>
+      <a href="#" class="nav-link" data-page="credits"><i class="bi bi-gem me-2"></i><span class="nav-label">Crédits & offres</span></a>
+      <a href="#" class="nav-link" data-page="settings"><i class="bi bi-gear me-2"></i><span class="nav-label">Paramètres</span></a>
+      <a href="#" class="nav-link" data-page="profile"><i class="bi bi-person-circle me-2"></i><span class="nav-label">Mon profil</span></a>
+    </nav>
+    <div class="mt-auto side-bottom"><div class="panel p-3 mb-3"><div class="small fw-semibold mb-1">Votre espace créatif</div><div class="small-note">Vos idées prennent forme ici.</div></div><button class="btn-soft w-100" id="logoutBtn"><i class="bi bi-box-arrow-left me-2"></i>Déconnexion</button></div>
+  </aside>
+  <main class="main">
+    <div class="mobile-head"><div class="brand">VE<span>L</span>ORA</div><button class="btn-soft btn-sm" id="mobileLogout"><i class="bi bi-box-arrow-right"></i></button></div>
+    <header class="topbar"><div><div class="eyebrow">Votre espace créatif</div><div class="h5 mb-0 mt-1">Studio VELORA</div></div><div class="d-flex align-items-center gap-3"><span class="small muted" id="userEmail"></span><div class="rounded-circle d-grid place-items-center" style="width:40px;height:40px;background:#382849;color:#e2caff"><i class="bi bi-person"></i></div></div></header>
+
+    <section id="dashboard" class="content-page show">
+      <div class="hero mb-4"><div class="eyebrow mb-3">L'imagination sans limites</div><h2>Votre prochaine création commence ici.</h2><p>Imaginez des personnages, composez des scènes et développez vos univers cinématographiques avec vos outils créatifs.</p><button class="btn btn-velora mt-2" data-go="images">Explorer le studio <i class="bi bi-arrow-up-right ms-1"></i></button></div>
+      <div class="row g-3 mb-4">
+        <div class="col-lg-7"><div class="studio-choice h-100"><div class="choice-icon mb-3"><i class="bi bi-stars"></i></div><div class="choice-tag mb-2">Espace principal</div><h2 class="h4 fw-bold">VELORA Creative</h2><p>Imaginez des personnages, créez des visuels publicitaires et construisez des scènes pour vos films et vos projets.</p><div class="mb-3"><span class="feature-chip">Images IA</span><span class="feature-chip">Personnages</span><span class="feature-chip">Storyboards</span></div><button class="btn btn-velora" data-go="images">Entrer dans Creative <i class="bi bi-arrow-up-right ms-1"></i></button></div></div>
+        <div class="col-lg-5"><div class="studio-choice after-dark h-100"><div class="choice-icon mb-3"><i class="bi bi-moon-stars"></i></div><div class="choice-tag mb-2">Univers premium · 18+</div><h2 class="h4 fw-bold">VELORA After Dark</h2><p>Un espace distinct pour les créations de fiction adultes, romantiques et sensuelles, dans les limites de contenu autorisées.</p><div class="mb-3"><span class="feature-chip">Ambiance cinéma</span><span class="feature-chip">Fiction adulte</span></div><button class="btn btn-soft" data-go="afterdark">Découvrir l'espace <i class="bi bi-arrow-up-right ms-1"></i></button></div></div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3"><div class="panel p-3 h-100"><div class="small muted">Personnages</div><div class="stat mt-1">0</div><div class="small-note">Vos créations</div></div></div>
+        <div class="col-6 col-lg-3"><div class="panel p-3 h-100"><div class="small muted">Images</div><div class="stat mt-1">0</div><div class="small-note">Visuels générés</div></div></div>
+        <div class="col-6 col-lg-3"><div class="panel p-3 h-100"><div class="small muted">Vidéos</div><div class="stat mt-1">0</div><div class="small-note">Séquences créées</div></div></div>
+        <div class="col-6 col-lg-3"><div class="panel p-3 h-100"><div class="small muted">Projets</div><div class="stat mt-1">0</div><div class="small-note">Univers enregistrés</div></div></div>
+      </div>
+      <div class="section-title mb-3">Commencer à créer</div>
+      <div class="row g-3">
+        <div class="col-6 col-lg-3"><button class="panel tool-card text-start w-100" data-go="characters"><div class="tool-icon mb-3"><i class="bi bi-person-plus"></i></div><div class="fw-semibold">Personnages</div><div class="small-note mt-1">Imaginer un personnage</div></button></div>
+        <div class="col-6 col-lg-3"><button class="panel tool-card text-start w-100" data-go="images"><div class="tool-icon mb-3"><i class="bi bi-stars"></i></div><div class="fw-semibold">Images</div><div class="small-note mt-1">Créer un visuel</div></button></div>
+        <div class="col-6 col-lg-3"><button class="panel tool-card text-start w-100" data-go="videos"><div class="tool-icon mb-3"><i class="bi bi-film"></i></div><div class="fw-semibold">Vidéos</div><div class="small-note mt-1">Préparer une séquence</div></button></div>
+        <div class="col-6 col-lg-3"><button class="panel tool-card text-start w-100" data-go="projects"><div class="tool-icon mb-3"><i class="bi bi-collection"></i></div><div class="fw-semibold">Projets</div><div class="small-note mt-1">Organiser ses idées</div></button></div>
+      </div>
+    </section>
+
+    <section id="characters" class="content-page">
+      <div class="eyebrow mb-2">Character studio</div><h1>Personnages</h1><p class="muted mb-4">Définissez l'identité visuelle de vos personnages fictifs et gardez une fiche de référence.</p>
+      <div class="panel p-4"><div class="row g-4"><div class="col-md-7"><label class="form-label small">Nom du personnage</label><input class="form-control mb-3" placeholder="Ex. : Elena Moreau"><label class="form-label small">Description visuelle</label><textarea class="form-control mb-3" rows="4" placeholder="Âge adulte, apparence, coiffure, style vestimentaire..."></textarea><label class="form-label small">Style artistique</label><select class="form-select mb-3"><option>Photorealiste</option><option>Cinématographique</option><option>Illustration stylisée</option><option>Animation 3D</option></select><button class="btn btn-velora" onclick="demoNotice()">Créer une fiche personnage</button></div><div class="col-md-5"><div class="preview"><i class="bi bi-person-bounding-box"></i></div><div class="small-note mt-2">Aperçu à venir — la génération IA sera connectée dans une prochaine étape.</div></div></div></div>
+    </section>
+    <section id="images" class="content-page">
+      <div class="eyebrow mb-2">Image studio</div><h1>Studio d'images</h1>
+      <p class="muted mb-4">Préparez une création et envoyez-la à votre moteur IA local.</p>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="panel p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-3"><h2 class="h5 mb-0">Nouvelle image</h2><span class="badge badge-soft" id="engineBadge">Moteur local</span></div>
+            <label for="imagePrompt" class="form-label small">Décrivez votre image</label>
+            <textarea id="imagePrompt" class="form-control mb-3" rows="6" maxlength="1800" placeholder="Décrivez le personnage adulte fictif, son apparence, ses vêtements, le décor, la lumière et le cadrage..."></textarea>
+            <div class="row g-3">
+              <div class="col-sm-6"><label for="imageStyle" class="form-label small">Style artistique</label><select id="imageStyle" class="form-select"><option value="cinematic">Cinématographique</option><option value="3d">3D semi-réaliste</option><option value="illustration">Illustration</option><option value="photorealistic">Photographique</option></select></div>
+              <div class="col-sm-6"><label for="imageRatio" class="form-label small">Format</label><select id="imageRatio" class="form-select"><option value="3:4">Portrait (3:4)</option><option value="16:9">Paysage (16:9)</option><option value="1:1">Carré (1:1)</option></select></div>
+              <div class="col-sm-6"><label for="imageCount" class="form-label small">Nombre d'images</label><select id="imageCount" class="form-select"><option value="1">1 image</option><option value="2">2 images</option><option value="4">4 images</option></select></div>
+              <div class="col-sm-6"><label for="imageQuality" class="form-label small">Qualité</label><select id="imageQuality" class="form-select"><option value="standard">Standard — test</option><option value="high">Élevée</option></select></div>
+            </div>
+            <div class="notice-inline mt-3"><i class="bi bi-shield-check me-2"></i>VELORA accepte les personnages fictifs adultes et les créations autorisées. Les demandes sexuelles explicites, les mineurs sexualisés et les images intimes non consenties sont bloqués.</div>
+            <button class="btn btn-velora mt-4" id="generateImageBtn" type="button"><i class="bi bi-stars me-2"></i>Générer l'image</button>
+            <div id="imageStatus" class="small-note mt-3" role="status" aria-live="polite">Vérification du moteur local…</div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="panel p-3 h-100">
+            <h2 class="h5 mb-3">Aperçu</h2>
+            <div id="imagePreview" class="preview" style="height:310px;overflow:hidden"><i class="bi bi-image"></i></div>
+            <div class="d-flex flex-wrap gap-2 mt-3"><button class="btn btn-soft btn-sm" id="saveGeneratedImage" type="button" disabled><i class="bi bi-bookmark me-1"></i>Enregistrer</button><a class="btn btn-soft btn-sm disabled" id="downloadGeneratedImage" href="#" download="velora-image.png" aria-disabled="true"><i class="bi bi-download me-1"></i>Télécharger</a></div>
+            <p class="small-note mt-3 mb-0">Les images générées sont conservées dans le dossier de sortie du moteur et peuvent être ajoutées à votre bibliothèque.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="afterdark" class="content-page">
+      <div class="eyebrow mb-2" style="color:#f0a9cf">Univers premium · 18+</div><h1>VELORA After Dark</h1>
+      <p class="muted mb-4">Un espace de création fictionnelle à l'esthétique plus intime, avec des personnages adultes fictifs et des scènes non graphiques.</p>
+      <div class="studio-choice after-dark mb-3"><div class="choice-icon mb-3"><i class="bi bi-moon-stars"></i></div><h2 class="h4 fw-bold">L'imaginaire, côté nuit.</h2><p>Composez des scènes romantiques et cinématographiques, définissez l'éclairage, les décors, les costumes et l'émotion de vos personnages.</p><span class="feature-chip">Romance</span><span class="feature-chip">Baisers</span><span class="feature-chip">Intimité non graphique</span><span class="feature-chip">Nudité artistique dans les limites autorisées</span></div>
+      <div class="panel p-4"><h2 class="h5 mb-2">Accès réservé aux adultes</h2><p class="small muted">Cette maquette présente uniquement l'interface. Une vraie vérification d'âge et des contrôles de sécurité côté serveur seront indispensables avant toute mise en ligne. Un simple bouton de confirmation ne constitue pas une vérification fiable.</p><div class="notice-inline"><i class="bi bi-shield-lock me-2"></i>La génération de contenus sexuels graphiques n'est pas proposée. Les règles de sécurité s'appliquent à tous les abonnements.</div><button class="btn btn-soft mt-3" onclick="demoNotice()">Voir les conditions d'accès</button></div>
+    </section>
+
+    <section id="videos" class="content-page">
+      <div class="eyebrow mb-2">Video studio</div><h1>Studio vidéo</h1><p class="muted mb-4">Préparez les éléments d'une future séquence vidéo à partir d'un scénario ou d'une image de référence.</p>
+      <div class="panel p-4"><label class="form-label small">Description de la séquence</label><textarea class="form-control mb-3" rows="5" placeholder="Décrivez le décor, les personnages adultes fictifs, le mouvement de caméra et l'ambiance..."></textarea><label class="form-label small">Durée souhaitée</label><select class="form-select" style="max-width:260px"><option>5 secondes</option><option>10 secondes</option><option>15 secondes</option></select><button class="btn btn-velora mt-4" onclick="demoNotice()">Préparer la séquence</button><div class="small-note mt-3">La génération vidéo nécessitera une API spécialisée et un budget de calcul.</div></div>
+    </section>
+    <section id="projects" class="content-page">
+      <div class="eyebrow mb-2">Workspace</div><h1>Mes projets</h1><p class="muted mb-4">Retrouvez et organisez vos univers créatifs.</p><div class="panel p-5 text-center"><div class="tool-icon mx-auto mb-3"><i class="bi bi-folder2-open"></i></div><h2 class="h5">Aucun projet pour le moment</h2><p class="muted small">Vos projets apparaîtront ici après la connexion d'un système de sauvegarde.</p><button class="btn btn-velora" data-go="images">Commencer une création</button></div>
+    </section>
+    <section id="library" class="content-page">
+      <div class="eyebrow mb-2">Creative library</div><h1>Bibliothèque</h1>
+      <p class="muted mb-4">Un espace pour retrouver vos images, vidéos et personnages enregistrés.</p>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="panel p-3 h-100"><div class="tool-icon mb-3"><i class="bi bi-images"></i></div><h2 class="h6">Images</h2><p class="small-note mb-0">Vos visuels apparaîtront ici après leur création et leur sauvegarde.</p></div></div>
+        <div class="col-md-4"><div class="panel p-3 h-100"><div class="tool-icon mb-3"><i class="bi bi-film"></i></div><h2 class="h6">Vidéos</h2><p class="small-note mb-0">Retrouvez vos séquences et vos projets vidéo.</p></div></div>
+        <div class="col-md-4"><div class="panel p-3 h-100"><div class="tool-icon mb-3"><i class="bi bi-people"></i></div><h2 class="h6">Personnages</h2><p class="small-note mb-0">Vos fiches de personnages et références visuelles.</p></div></div>
+      </div>
+      <div class="panel p-4 mt-3"><div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 mb-0">Mes images enregistrées</h2><span class="small-note" id="libraryImageCount">0 image</span></div><div id="savedImagesGrid" class="row g-3"><div class="col-12 text-center py-4" id="emptyLibrary"><i class="bi bi-inbox fs-1" style="color:var(--purple)"></i><p class="muted small mt-2 mb-0">Aucune image enregistrée pour le moment.</p></div></div></div>
+    </section>
+
+    <section id="credits" class="content-page">
+      <div class="eyebrow mb-2">Membership</div><h1>Crédits & offres</h1>
+      <p class="muted mb-4">Consultez vos crédits et découvrez les futures formules VELORA.</p>
+      <div class="panel p-4 mb-3"><div class="d-flex flex-wrap justify-content-between align-items-center gap-3"><div><div class="small muted">Solde de démonstration</div><div class="display-6 fw-bold">0 <span class="fs-6 muted">crédit</span></div><div class="small-note">Le portefeuille sera activé avec le système de paiement.</div></div><div class="tool-icon" style="height:58px;width:58px;font-size:26px"><i class="bi bi-gem"></i></div></div></div>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="panel p-4 h-100"><span class="badge badge-soft mb-3">Découverte</span><h2 class="h4">Starter</h2><p class="muted small">Pour découvrir l'espace créatif et préparer ses premiers projets.</p><ul class="small muted"><li>Accès au tableau de bord</li><li>Organisation des projets</li><li>Outils de préparation créative</li></ul><button class="btn btn-soft w-100" onclick="demoNotice()">Formule à venir</button></div></div>
+        <div class="col-md-6"><div class="panel p-4 h-100"><span class="badge badge-soft mb-3">Créateurs</span><h2 class="h4">Creator</h2><p class="muted small">Une future formule pour les créateurs qui utilisent régulièrement VELORA.</p><ul class="small muted"><li>Crédits de génération</li><li>Bibliothèque étendue</li><li>Outils créatifs avancés</li></ul><button class="btn btn-velora w-100" onclick="demoNotice()">Bientôt disponible</button></div></div>
+      </div>
+      <p class="small-note mt-3">Aucun paiement n'est activé dans cette maquette. Les prix et crédits seront définis avant le lancement.</p>
+    </section>
+
+    <section id="settings" class="content-page">
+      <div class="eyebrow mb-2">Preferences</div><h1>Paramètres</h1><p class="muted mb-4">Gérez les préférences de votre espace VELORA.</p>
+      <div class="panel p-4 mb-3"><h2 class="h6 mb-3">Préférences générales</h2>
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:var(--line)!important"><div><div class="small fw-semibold">Langue</div><div class="small-note">Langue de l'interface</div></div><select class="form-select" style="max-width:150px"><option>Français</option><option>English</option></select></div>
+        <div class="d-flex justify-content-between align-items-center py-3"><div><div class="small fw-semibold">Thème</div><div class="small-note">Apparence de VELORA</div></div><span class="badge badge-soft">Sombre</span></div>
+      </div>
+      <div class="panel p-4"><h2 class="h6 mb-2">Sécurité du compte</h2><p class="small-note">La modification du mot de passe, la vérification de l'adresse e-mail et la suppression du compte seront disponibles après la mise en place du serveur sécurisé.</p><button class="btn btn-soft" onclick="demoNotice()">Gérer mon compte</button></div>
+    </section>
+
+    <section id="profile" class="content-page">
+      <div class="eyebrow mb-2">Account</div><h1>Mon profil</h1><p class="muted mb-4">Les informations de votre espace personnel.</p>
+      <div class="panel p-4">
+        <div class="d-flex align-items-center gap-3 mb-4"><div class="rounded-circle d-grid place-items-center" style="width:58px;height:58px;background:#302442;color:#d4b5ff;font-size:25px"><i class="bi bi-person"></i></div><div><h2 class="h5 mb-1" id="profileName">Mon espace VELORA</h2><div class="small-note">Membre VELORA</div></div></div>
+        <label class="form-label small">Nom d'affichage</label><input class="form-control mb-3" id="profileDisplayName" placeholder="Votre nom d'affichage">
+        <label class="form-label small">Adresse e-mail</label><input class="form-control mb-3" id="profileEmail" type="email" readonly>
+        <button class="btn btn-velora" onclick="saveProfile()">Enregistrer le profil</button>
+        <p class="small-note mt-3 mb-0">Dans cette version, les informations restent temporaires et ne sont pas enregistrées sur un serveur.</p>
+      </div>
+    </section>
+
+    <footer class="small-note mt-5 pt-3 border-top" style="border-color:var(--line)!important">VELORA · V8 locale · Studio connecté à un moteur IA local.</footer>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Navigation mobile">
+    <button class="mobile-nav-item active" data-page="dashboard"><i class="bi bi-grid-1x2"></i><span>Accueil</span></button>
+    <button class="mobile-nav-item" data-page="characters"><i class="bi bi-person-bounding-box"></i><span>Persos</span></button>
+    <button class="mobile-nav-item" data-page="images"><i class="bi bi-image"></i><span>Images</span></button>
+    <button class="mobile-nav-item" data-page="afterdark"><i class="bi bi-moon-stars"></i><span>18+</span></button>
+    <button class="mobile-nav-item" data-page="videos"><i class="bi bi-camera-reels"></i><span>Vidéos</span></button>
+    <button class="mobile-nav-item" data-page="projects"><i class="bi bi-folder2-open"></i><span>Projets</span></button>
+    <button class="mobile-nav-item" data-page="library"><i class="bi bi-collection"></i><span>Bibliothèque</span></button>
+    <button class="mobile-nav-item" data-page="credits"><i class="bi bi-gem"></i><span>Crédits</span></button>
+    <button class="mobile-nav-item" data-page="settings"><i class="bi bi-gear"></i><span>Réglages</span></button>
+    <button class="mobile-nav-item" data-page="credits"><i class="bi bi-gem"></i><span>Crédits</span></button>
+    <button class="mobile-nav-item" data-page="settings"><i class="bi bi-gear"></i><span>Réglages</span></button>
+    <button class="mobile-nav-item" data-page="profile"><i class="bi bi-person-circle"></i><span>Profil</span></button>
+  </nav>
+</div>
+<div class="modal fade" id="noticeModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="background:#191525;color:white;border:1px solid #40364e;border-radius:16px"><div class="modal-body p-4"><div class="tool-icon mb-3"><i class="bi bi-wrench-adjustable"></i></div><h5>Fonction en préparation</h5><p class="muted small mb-0">Cette maquette présente l'interface. La génération réelle et les comptes sécurisés seront ajoutés lors de l'intégration du serveur et des API.</p></div><div class="modal-footer border-0"><button class="btn btn-soft" data-bs-dismiss="modal">J'ai compris</button></div></div></div></div>
+<script>
+/*
+  VELORA — Mode développement LOCAL
+  Cette version permet de tester l'interface sur localhost sans Supabase.
+  Les comptes sont simulés : aucun mot de passe n'est enregistré et
+  cette authentification ne protège pas un vrai compte.
+  Le vrai système sécurisé sera branché après validation de l'interface.
+*/
+const LOCAL_DEMO_MODE = true;
+
+let registering = false;
+const authScreen = document.getElementById('authScreen');
+const appScreen = document.getElementById('appScreen');
+
+function showAuth() {
+  authScreen.classList.remove('d-none');
+  appScreen.classList.add('d-none');
+}
+function goPage(page) {
+  document.querySelectorAll('.content-page').forEach(s => s.classList.toggle('show', s.id === page));
+  document.querySelectorAll('.sidebar .nav-link').forEach(a => a.classList.toggle('active', a.dataset.page === page));
+  document.querySelectorAll('.mobile-nav-item').forEach(a => a.classList.toggle('active', a.dataset.page === page));
+}
+function showApp(user) {
+  authScreen.classList.add('d-none');
+  appScreen.classList.remove('d-none');
+  const email = user?.email || '';
+  const name = user?.user_metadata?.display_name || '';
+  document.getElementById('userEmail').textContent = email;
+  document.getElementById('profileEmail').value = email;
+  document.getElementById('profileDisplayName').value = name;
+  document.getElementById('profileName').textContent = name || 'Mon espace VELORA';
+  goPage('dashboard');
+}
+function setBusy(busy) {
+  const button = document.getElementById('authSubmit');
+  button.disabled = busy;
+  button.innerHTML = busy
+    ? '<span class="spinner-border spinner-border-sm me-2"></span>Veuillez patienter…'
+    : (registering ? 'Créer mon compte' : 'Se connecter') + ' <i class="bi bi-arrow-right ms-1"></i>';
+}
+function authMessage(message) { alert(message); }
+
+document.querySelectorAll('[data-page]').forEach(a =>
+  a.addEventListener('click', e => { e.preventDefault(); goPage(a.dataset.page); })
+);
+document.querySelectorAll('[data-go]').forEach(a =>
+  a.addEventListener('click', () => goPage(a.dataset.go))
+);
+
+document.getElementById('switchAuth').addEventListener('click', e => {
+  e.preventDefault();
+  registering = !registering;
+  document.getElementById('authTitle').textContent = registering ? 'Créer votre compte' : 'Bienvenue dans VELORA';
+  document.getElementById('authSubtitle').textContent = registering
+    ? 'Rejoignez votre espace créatif.' : 'Connectez-vous pour retrouver votre studio créatif.';
+  document.getElementById('nameField').classList.toggle('d-none', !registering);
+  document.getElementById('confirmField').classList.toggle('d-none', !registering);
+  document.getElementById('confirmPassword').required = registering;
+  document.getElementById('displayName').required = registering;
+  document.getElementById('authSubmit').innerHTML = registering
+    ? 'Créer mon compte <i class="bi bi-arrow-right ms-1"></i>'
+    : 'Se connecter <i class="bi bi-arrow-right ms-1"></i>';
+  document.getElementById('switchText').textContent = registering
+    ? 'Vous avez déjà un compte ?' : 'Nouveau sur VELORA ?';
+  e.currentTarget.textContent = registering ? 'Se connecter' : 'Créer un compte';
+});
+
+document.getElementById('authForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!LOCAL_DEMO_MODE) return;
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const displayName = document.getElementById('displayName').value.trim();
+  if (!email || !password) {
+    authMessage('Saisissez votre adresse e-mail et un mot de passe pour la démonstration.');
+    return;
+  }
+  if (registering && password !== document.getElementById('confirmPassword').value) {
+    authMessage('Les mots de passe ne correspondent pas.'); return;
+  }
+  if (registering && !displayName) {
+    authMessage("Veuillez saisir un nom d'affichage."); return;
+  }
+  const demoUser = {
+    email,
+    user_metadata: { display_name: registering ? displayName : (localStorage.getItem('velora_demo_name_' + email) || '') }
+  };
+  if (registering) localStorage.setItem('velora_demo_name_' + email, displayName);
+  // Store only a demo session marker; never store the password.
+  localStorage.setItem('velora_demo_session', JSON.stringify({email, display_name: demoUser.user_metadata.display_name}));
+  showApp(demoUser);
+});
+
+function logout() {
+  localStorage.removeItem('velora_demo_session');
+  showAuth();
+  document.getElementById('authForm').reset();
+}
+document.getElementById('logoutBtn').addEventListener('click', logout);
+document.getElementById('mobileLogout').addEventListener('click', logout);
+
+function saveProfile() {
+  const displayName = document.getElementById('profileDisplayName').value.trim();
+  const email = document.getElementById('profileEmail').value;
+  localStorage.setItem('velora_demo_name_' + email, displayName);
+  const session = JSON.parse(localStorage.getItem('velora_demo_session') || '{}');
+  session.display_name = displayName;
+  localStorage.setItem('velora_demo_session', JSON.stringify(session));
+  document.getElementById('profileName').textContent = displayName || 'Mon espace VELORA';
+  authMessage('Profil de démonstration enregistré sur cet appareil.');
+}
+
+(function restoreLocalDemoSession() {
+  const raw = localStorage.getItem('velora_demo_session');
+  if (!raw) return;
+  try {
+    const saved = JSON.parse(raw);
+    if (saved.email) showApp({email: saved.email, user_metadata: {display_name: saved.display_name || ''}});
+  } catch (_) {
+    localStorage.removeItem('velora_demo_session');
+  }
+})();
+// Image generation integration: the browser talks only to our own backend.
+// Keep provider API keys on the server; never place them in this HTML file.
+let latestGeneratedImage = null;
+const IMAGE_API_ENDPOINT = '/api/generate-image';
+
+function setImageStatus(message, isError = false) {
+  const el = document.getElementById('imageStatus');
+  if (!el) return;
+  el.textContent = message;
+  el.style.color = isError ? '#ff9d9d' : 'var(--muted)';
+}
+
+function getSavedVeloraImages() {
+  try { return JSON.parse(localStorage.getItem('velora_saved_images') || '[]'); }
+  catch (_) { return []; }
+}
+
+function renderSavedVeloraImages() {
+  const grid = document.getElementById('savedImagesGrid');
+  if (!grid) return;
+  const items = getSavedVeloraImages();
+  document.getElementById('libraryImageCount').textContent = `${items.length} image${items.length > 1 ? 's' : ''}`;
+  if (!items.length) {
+    grid.innerHTML = '<div class="col-12 text-center py-4"><i class="bi bi-inbox fs-1" style="color:var(--purple)"></i><p class="muted small mt-2 mb-0">Aucune image enregistrée pour le moment.</p></div>';
+    return;
+  }
+  grid.innerHTML = items.map((item, index) => `
+    <div class="col-6 col-md-4">
+      <div class="panel p-2 h-100">
+        <img src="${item.dataUrl}" alt="Image VELORA enregistrée" class="w-100 rounded" style="aspect-ratio:3/4;object-fit:cover">
+        <div class="small-note mt-2 text-truncate">${escapeHtml(item.prompt || 'Création VELORA')}</div>
+        <button class="btn btn-soft btn-sm w-100 mt-2" type="button" onclick="removeSavedVeloraImage(${index})">Supprimer</button>
+      </div>
+    </div>`).join('');
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+
+function imageToDataUrl(image) {
+  if (typeof image !== 'string') return null;
+  if (image.startsWith('data:image/')) return image;
+  if (/^(https?:\/\/|\/)/i.test(image)) return image;
+  return null;
+}
+
+async function generateVeloraImage() {
+  const prompt = document.getElementById('imagePrompt').value.trim();
+  if (!prompt) {
+    setImageStatus('Écrivez une description avant de lancer la génération.', true);
+    return;
+  }
+  const button = document.getElementById('generateImageBtn');
+  const original = button.innerHTML;
+  button.disabled = true;
+  button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Génération en cours...';
+  setImageStatus('Connexion au moteur de génération...');
+  try {
+    const response = await fetch(IMAGE_API_ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        prompt,
+        style: document.getElementById('imageStyle').value,
+        aspect_ratio: document.getElementById('imageRatio').value,
+        count: Number(document.getElementById('imageCount').value),
+        quality: document.getElementById('imageQuality').value
+      })
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || `Erreur serveur (${response.status})`);
+    const candidate = payload.images?.[0] || payload.image || payload.data?.[0];
+    const imageUrl = imageToDataUrl(candidate?.url || candidate?.data_url || candidate?.image_url || candidate);
+    if (!imageUrl) throw new Error('Le serveur a répondu, mais aucune image exploitable n’a été renvoyée.');
+    latestGeneratedImage = {dataUrl:imageUrl, prompt, createdAt:new Date().toISOString()};
+    const preview = document.getElementById('imagePreview');
+    preview.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = imageUrl; img.alt = 'Image générée par VELORA';
+    img.style.cssText = 'width:100%;height:100%;object-fit:contain;border-radius:13px';
+    preview.appendChild(img);
+    document.getElementById('saveGeneratedImage').disabled = false;
+    const download = document.getElementById('downloadGeneratedImage');
+    download.href = imageUrl; download.classList.remove('disabled'); download.setAttribute('aria-disabled','false');
+    setImageStatus('Image générée. Vous pouvez l’enregistrer dans votre bibliothèque ou la télécharger.');
+  } catch (error) {
+    const message = error.message.includes('Failed to fetch')
+      ? 'Le serveur IA n’est pas encore disponible. Il faut installer le backend /api/generate-image et y connecter un fournisseur compatible.'
+      : error.message;
+    setImageStatus(message, true);
+  } finally {
+    button.disabled = false;
+    button.innerHTML = original;
+  }
+}
+
+function saveLatestVeloraImage() {
+  if (!latestGeneratedImage) return;
+  const items = getSavedVeloraImages();
+  items.unshift(latestGeneratedImage);
+  try {
+    localStorage.setItem('velora_saved_images', JSON.stringify(items));
+    renderSavedVeloraImages();
+    setImageStatus('Image enregistrée dans votre bibliothèque sur cet appareil.');
+  } catch (_) {
+    setImageStatus('Stockage local insuffisant. Téléchargez cette image pour la conserver.', true);
+  }
+}
+
+function removeSavedVeloraImage(index) {
+  const items = getSavedVeloraImages();
+  items.splice(index, 1);
+  localStorage.setItem('velora_saved_images', JSON.stringify(items));
+  renderSavedVeloraImages();
+}
+
+document.getElementById('generateImageBtn')?.addEventListener('click', generateVeloraImage);
+document.getElementById('saveGeneratedImage')?.addEventListener('click', saveLatestVeloraImage);
+renderSavedVeloraImages();
+
+async function checkVeloraEngine() {
+  const badge = document.getElementById('engineBadge');
+  try {
+    const r = await fetch('/api/health', {cache:'no-store'});
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.message || 'Moteur indisponible');
+    badge.textContent = d.comfyui_connected ? 'Moteur prêt' : 'Serveur actif · IA hors ligne';
+    setImageStatus(d.comfyui_connected ? 'Serveur VELORA connecté. Le moteur de génération est prêt.' : 'Serveur VELORA actif, mais ComfyUI n’est pas encore démarré. Lancez ComfyUI sur le PC.', !d.comfyui_connected);
+  } catch (_) {
+    badge.textContent = 'Serveur à démarrer';
+    setImageStatus('Démarrez le serveur VELORA sur le PC, puis ouvrez cette page via http://127.0.0.1:8000.', true);
+  }
+}
+checkVeloraEngine();
+
+function demoNotice() {
+  document.getElementById('noticeModal').classList.add('open');
+}
+document.querySelectorAll('[data-bs-dismiss="modal"]').forEach(b =>
+  b.addEventListener('click', () => document.getElementById('noticeModal').classList.remove('open'))
+);
+
+// V8: l'authentification reste une démonstration locale.
+// Aucun mot de passe n'est envoyé ni stocké par cette maquette.
+
+
+function setPasswordVisible(btn, visible) {
+  document.getElementById(btn.dataset.target).type = visible ? 'text' : 'password';
+  btn.innerHTML = '<i class="bi bi-eye' + (visible ? '-slash' : '') + '"></i>';
+  btn.setAttribute('aria-label', (visible ? 'Masquer' : 'Afficher') + ' le mot de passe');
+}
+document.querySelectorAll('.toggle-pw').forEach(btn =>
+  btn.addEventListener('click', () => setPasswordVisible(btn, document.getElementById(btn.dataset.target).type === 'password'))
+);
+document.getElementById('authForm').addEventListener('reset', () =>
+  document.querySelectorAll('.toggle-pw').forEach(btn => setPasswordVisible(btn, false))
+);
+</script>
+</body>
+</html>
